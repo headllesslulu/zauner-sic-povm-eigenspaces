@@ -1,0 +1,26 @@
+OK period on the lattice
+OK identity coefficient
+OK invariant quadratic form
+OK cocycle shift 0
+OK cocycle shift 1
+OK cocycle shift 2
+OK second cocycle shift
+OK third cocycle shift
+OK sum of double-sine phases
+OK residual phase with eta multiplier
+OK chirp before Poisson summation
+OK chirp after Poisson summation
+OK phase of translated parity pairing
+OK decay of translated parity pairing
+OK triangular Gaussian
+OK Gaussian shift for sign 1
+OK Gaussian shift for sign -1
+OK centralizer determinant
+OK F cubed first coordinate
+OK F cubed second coordinate
+OK eigenvalue transport modulo t squared plus t plus one
+OK 37513/60000 < 2/3
+OK 375/7688 < 1/10
+OK 48369/76880 < 2/3
+OK lower bound for one pair
+All exact identity checks passed.
