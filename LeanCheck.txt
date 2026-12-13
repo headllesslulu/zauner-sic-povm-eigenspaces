@@ -1,0 +1,31 @@
+Lean 4.28.0-pre, WebAssembly, commit 38f3c0c45b8df6da2652faff6dcaa15afb5a6981
+Checked via the WebAssembly host with lean -j1 ZaunerEigenspaces.lean
+Exit code 0
+SHA256 4a4eacc83d3dc793f009ee6786c4e10d4b36486d0234a1b23d24cb68cc33ed5f  ZaunerEigenspaces.lean
+
+ZaunerEigenspaces.lean:58:38: warning: unused variable `hr`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ZaunerEigenspaces.lean:115:5: warning: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ZaunerEigenspaces.sector (d a b c : Int) (hd : 0 < d) (ha : 0 ≤ a ∧ a < d) (hb : 0 ≤ b ∧ b < d) (hc : 0 ≤ c ∧ c < d)
+  (hk : ∃ k, a + b + c = k * d) (hn : a + b + c ≠ 0) :
+  a + b + c = d ∨ a + b + c = 2 * d ∧ 0 < a ∧ 0 < b ∧ 0 < c ∧ d - a + (d - b) + (d - c) = d
+ZaunerEigenspaces.directTail (d r a b c x y z : Int) (hd : 4 ≤ d) (hr : 2 ≤ r) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+  (hs : a + b + c = d) (hx : -r ≤ x) (hy : -r ≤ y) (hz : -r ≤ z) (hmax : x = r ∨ x = -r) (hzero : x + y + z = 0) :
+  4 * r ≤ d * (x * x + y * y + z * z) + 2 * (a * x + b * y + c * z)
+ZaunerEigenspaces.directInterior (d r a b c x y z : Int) (hd : 4 ≤ d) (hr : 1 ≤ r) (ha : 1 ≤ a) (hb : 1 ≤ b)
+  (hc : 1 ≤ c) (hs : a + b + c = d) (hx : -r ≤ x) (hy : -r ≤ y) (hz : -r ≤ z) (hmax : x = r ∨ x = -r)
+  (hzero : x + y + z = 0) : 6 * r ≤ d * (x * x + y * y + z * z) + 2 * (a * x + b * y + c * z)
+ZaunerEigenspaces.reflectedTail (d r a b c y z : Int) (hd : 4 ≤ d) (hr : 2 ≤ r) (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : 1 ≤ c)
+  (hs : a + b + c = d) (hy : y ≤ r) (hz : z ≤ r) (ht : r + y + z = 2) :
+  2 * (3 * r - 2) ≤ d * (r * r + y * y + z * z) - 2 * (a * r + b * y + c * z)
+ZaunerEigenspaces.seriesBounds :
+  3 * (3 * 125 * 25 * 24 ^ 2 + 3 * 25 * 24 ^ 2 + 6 * 49 * 625) < 2 * 625 * 25 * 24 ^ 2 ∧
+    10 * 6 * 125 < 124 ^ 2 ∧ 3 * (3 * 25 * 124 ^ 2 + 9 * 25 * 249) < 2 * 125 * 124 ^ 2
+ZaunerEigenspaces.selectLine {V K : Type} (zero : V) (o : K) (mul : K → V → V) (U B : V → V) (L : V → K)
+  (span : ∀ (x y : V), B x ≠ zero → ∃ c, B y = mul c (B x)) (hom : ∀ (c : K) (v : V), U (mul c v) = mul c (U v))
+  (stable : ∀ (x : V), ∃ y, U (B x) = B y) (detected : ∀ (c : K) (v : V), L v ≠ o → L (mul c v) = L v → mul c v = v)
+  (hz : L zero = o) (hinv : ∀ (v : V), L (U v) = L v) (x : V) (h : L (B x) ≠ o) (y : V) : U (B y) = B y
+[DEBUG:N] Reporting complete, hasErrors = false
