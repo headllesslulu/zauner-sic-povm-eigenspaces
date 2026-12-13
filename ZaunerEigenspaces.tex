@@ -1,0 +1,911 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,centering,textwidth=6.03in,textheight=8.85in,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={The specified eigenspaces in Zauner's conjecture},
+ pdfauthor={},pdfsubject={Weyl--Heisenberg SICs and the order-three symmetry}}
+\setcounter{tocdepth}{1}
+\bookmarksetup{depth=3}
+\makeatletter
+\def\l@section{\@tocline{1}{1.5pt}{0pt}{}{\bfseries}}
+\def\l@subsection{\@tocline{2}{0pt}{1.5em}{3.1em}{}}
+\makeatother
+\linespread{1.125}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.1}
+\raggedbottom
+\widowpenalty=8000 \clubpenalty=8000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\arX}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\del}{\partial}
+\newcommand{\tuple}[1]{\mathtt{#1}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\titletext}{The specified eigenspaces in Zauner's conjecture}
+\title[Zauner's conjecture]{\large\titletext}
+\date{December 13, 2026}
+\makeatletter
+\let\oldtitleblock\@settitle
+\renewcommand{\@settitle}{\global\topskip18pt\relax\oldtitleblock\@setauthors}
+\let\paperdate\@date
+\let\@date\@empty
+\g@addto@macro\@maketitle{\vskip-10pt}
+\renewcommand{\@setauthors}{\begingroup\centering
+  \large Research preprint\par\vskip 4pt
+  \normalfont\normalsize\paperdate\par\endgroup}
+\makeatother
+\begin{document}
+\lefthyphenmin=3 \righthyphenmin=3
+\newcommand{\Za}{\mathcal Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sg}{\sigma}
+\newcommand{\ee}{\epsilon}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\wtE}{\widetilde E}
+\newcommand{\Fp}{\mathbb F_{19}}
+\newcommand{\St}{\mathcal S}
+\newcommand{\T}{\mathcal T}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ttau}{\tau}
+\newcommand{\epsi}{\varepsilon}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\e}{\mathrm e}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Om}{\Omega}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Xx}{\mathcal X}
+\newcommand{\bb}{\boldsymbol}
+\begin{abstract}
+We prove the eigenspace assertions in Zauner's conjecture.
+In every dimension $d\ge2$ the $1$-eigenspace of Zauner's
+matrix contains a Weyl--Heisenberg SIC fiducial. When $d\equiv2$
+modulo $3$, so does the eigenspace for $\exp(2\pi i/3)$.
+We use the principal quantum dilogarithm operator of Radchenko
+and Wheeler and their reciprocity theorem. We determine the
+eigenvalue on the auxiliary line before changing the real
+embedding. A periodized Gaussian detects that line by a
+strictly positive pairing. Its sign follows from a double
+sine inequality and a sum over a triangular lattice.
+\end{abstract}
+\makeatletter
+\begingroup
+\let\uppercasenonmath\@gobble
+\maketitle
+\markboth{\shorttitle}{\shorttitle}
+\endgroup
+\makeatother
+
+\section{Introduction}
+Let $\e(t)=\exp(2\pi i t)$, $\omega=\e(1/3)$ and
+$\zeta=\e(1/d)$. On $\C^d$, with indices in $\Z/d\Z$, put
+\[
+      (qf)(x)=\zeta^x f(x),\qquad (pf)(x)=f(x+1).
+\]
+A unit vector $f$ is a \emph{fiducial} if
+\begin{equation}\label{fid}
+ |\langle f,q^i p^j f\rangle|^2=\frac1{d+1}
+       \quad\text{for all }(i,j)\ne(0,0)\text{ in }(\Z/d\Z)^2 .
+\end{equation}
+Its Weyl--Heisenberg orbit gives $d^2$ equiangular lines.
+The phases in the following definition matter. We use exactly
+the matrix in Zauner's thesis \cite[(3.9)]{Zauner},
+\begin{equation}\label{Z}
+   \Za_{xy}=\frac{1}{\sqrt d}\,
+   \e\left(\frac{d-1}{24}+\frac{2xy+(d+1)y^2}{2d}\right).
+\end{equation}
+
+\begin{theorem}[Zauner's eigenspace conjecture]\label{main}
+For each integer $d\ge2$ there exists a fiducial $f$ with
+$\Za f=f$. If $d\equiv2\pmod3$, there also exists a fiducial
+$g$ with $\Za g=\omega g$.
+\end{theorem}
+
+This is the conjecture stated immediately after the example
+$b=7$ in \cite[\S3.4, p.~65]{Zauner}. See also the translation in
+\cite[Note~1]{SG}. Each specified eigenspace has dimension
+$\lfloor d/3\rfloor+1$. An invariant rank-one projection
+determines a line, leaving the eigenvalue on it to be found.
+This distinction occurs in examples. Scott and Grassl
+\cite[p.~10]{SG} report orbits with fiducials in the smaller
+eigenspace in some dimensions congruent to $8$ modulo $9$.
+
+\begin{corollary}\label{povm}
+In every dimension $d\ge2$ there is a symmetric informationally
+complete positive operator valued measure with effects
+\[
+      M_{ij}=\frac1d q^ip^j f f^* p^{-j} q^{-i},
+          \qquad (i,j)\in(\Z/d\Z)^2,
+\]
+where the fiducial can be chosen as in Theorem~\ref{main}.
+\end{corollary}
+\begin{proof}
+Summing over $i$ kills the off-diagonal entries. Summing the
+remaining translates over $j$ gives the identity. For the
+projectors $dM_{ij}$, the Gram matrix in the trace inner product
+has diagonal entries $1$ and off-diagonal entries $1/(d+1)$,
+by \eqref{fid}. It is positive definite, so the projectors span
+the space of Hermitian matrices.
+\end{proof}
+
+\subsection*{Relation to earlier work}
+Appleby, Flammia and Kopp \cite{AFK} gave an arithmetic
+construction conditional on twisted convolution and Stark
+identities, including a treatment of order-three symmetries.
+Radchenko and Wheeler proved the principal twisted convolution
+identity \cite[Theorem~7]{RW}. See also \cite{AFK2} for the
+generalization to higher rank. The unitary conjugates theorem
+\cite[Proposition~7]{Recip} supplies the change of embedding.
+Section~9.2 of that manuscript already deduces SIC existence
+in all dimensions. Ozols \cite{Ozols} gives a Lean formalization
+of the existence theorem. Our concern is the scalar by which
+the particular matrix \eqref{Z} acts. We use the arithmetic
+results as stated in the cited preprints. We do not assume
+a conjecture about the fields or the classification of SICs.
+
+\subsection*{Outline of the proof}
+Work backwards from a fiducial with the prescribed eigenvalue.
+The change of embedding acts on Weyl labels by a matrix whose
+determinant is the cyclotomic character. Section~\ref{transfer}
+shows that one line of eigenvalue $1$ before the change suffices
+for both conclusions.
+The line is the image of a rank-one operator $B$. For a
+test vector $v$ with $\Za v=v$ it suffices to show
+\[
+                         v^* B R v>0 ,
+\]
+where $R f(x)=f(-x)$. Indeed $B$ and $R$ commute with $\Za$,
+so $BRv$ is then a nonzero fixed vector spanning the line.
+
+We construct $v$ by periodizing a complex Gaussian. Three Frobenius
+steps of a shtuka in characteristic nineteen record the integer lifts
+of the labels needed to resolve the signs in $B$. The lifts
+divide the nonzero labels into a triangle and reflected interior
+points. The double sine controls the coefficients in each pair.
+Poisson summation expresses the test vector's matrix elements
+as signed Gaussian sums. A uniform estimate shows that the first
+member of each pair dominates. The argument uses exact identities
+and inequalities throughout.
+\tableofcontents
+
+\section{The auxiliary line}\label{ghost}
+Put $\tau=-\e(1/(2d))$. For integer column vectors $u=(i,j)^t$
+write
+\[
+ D_u=\tau^{ij}q^i p^j,\qquad
+ F=\begin{pmatrix}0&-1\\1&-1\end{pmatrix},\qquad
+ Q(i,j)=i^2-ij+j^2 .
+\]
+We use integer subscripts to keep the signs in even dimensions.
+If $[u,v]=jv_1-iv_2$, then
+\begin{equation}\label{heis}
+ D_uD_v=\tau^{[u,v]}D_{u+v},\qquad
+ D_u^*=D_{-u},\qquad D_{dv}=I .
+\end{equation}
+One choice of representatives modulo $d$ gives an orthogonal
+basis of the matrix algebra in the Hilbert--Schmidt inner product,
+each member having squared norm $d$. Directly from \eqref{Z},
+\[
+ \Za q\Za^{-1}=p,\qquad
+ \Za p\Za^{-1}=\tau q^{-1}p^{-1},\qquad
+ \Za D_u\Za^{-1}=D_{Fu}.
+\]
+The matrix $\Za$ is unitary and commutes with $R$.
+We use the spectrum computed in \cite[(3.10)--(3.11)]{Zauner}.
+It gives $\Za^3=I$ and
+\begin{equation}\label{traceZ}
+ \tr\Za=\begin{cases}
+       1-\omega^2 & d\equiv0\pmod3,\\
+       1          & d\equiv1\pmod3,\\
+       1+\omega   & d\equiv2\pmod3 .
+       \end{cases}
+\end{equation}
+
+\subsection{Arithmetic input}
+For now let $d\ge4$. Define
+\begin{equation}\label{unit}
+ \epsilon=\frac{d-1+\sqrt{(d-1)^2-4}}2,\quad
+ A=\begin{pmatrix}d-1&-1\\1&0\end{pmatrix},\quad \gamma=A^3,
+ \quad L=\Z\epsilon+\Z,\quad K=\QQ(\epsilon).
+\end{equation}
+The discriminant lies strictly between $(d-2)^2$ and $(d-1)^2$,
+so $K$ is real quadratic. The unit $\epsilon$ is totally positive
+and $\epsilon+\epsilon^{-1}=d-1$. In particular
+\[
+          \epsilon^3-1=d\epsilon(\epsilon-1).
+\]
+Consequently $H=d^{-1}L/L$ is a subgroup of
+$(\epsilon^3-1)^{-1}L/L$. Let $E$ be the arithmetic finite
+quantum dilogarithm $E_{L,\epsilon^3}$ of
+\cite[Definition~1]{Recip}, restricted to $H$. In the notation
+of \cite[(37)]{RW}, this is $F_\gamma$ in the oriented basis
+$(\epsilon,1)$. Set
+\[
+  E_{ij}=E((i\epsilon+j)/d),\qquad
+  h=\sqrt\epsilon,\qquad s=h+h^{-1}=\sqrt{d+1}.
+\]
+
+\begin{theorem}[Radchenko--Wheeler]\label{input}
+With these conventions the values $E_{ij}$ are algebraic,
+$E_{00}=h^3$, and
+\begin{align}
+ E_{Fu}&=E_u,\label{cyc}\\
+ E_{ij}E_{-i,-j}&=\zeta^{-Q(i,j)}
+          \qquad ((i,j)\not\equiv(0,0)\bmod d).\label{reflect}
+\end{align}
+The operator
+\begin{equation}\label{P}
+ P=\frac1d\sum_{i,j\bmod d}E_{ij}\,\tau^{Q(i,j)}D_{(i,j)^t}
+\end{equation}
+satisfies $(P-hI)(P+h^{-1}I)=0$.
+For every $\sg\in\operatorname{Gal}(\overline{\QQ}/\QQ)$
+nontrivial on $K$,
+\begin{equation}\label{unitary}
+        |\sg(E_{ij})|=1\quad ((i,j)\not\equiv(0,0)\bmod d).
+\end{equation}
+\end{theorem}
+\begin{proof}[Source and conventions]
+Algebraicity and reflection follow from \cite[Theorems~1--2,
+\S4.4]{RW}. The Gaussian on $H$ there is $\zeta^{Q(i,j)}$.
+Multiplication by $\epsilon$ on $H$ is $F^2$ in our labels,
+so \cite[(38)]{RW} gives \eqref{cyc}. As
+$\tau^{Q(i,j)}D_{(i,j)^t}=(-1)^{i+j}\e((i^2+j^2)/(2d))q^ip^j$,
+\eqref{P} is exactly the operator in \cite[Theorem~7]{RW}.
+The summand is periodic modulo $d$ even for even $d$.
+Finally \eqref{unitary} is \cite[\S9.2, Proposition~7]{Recip}
+applied to the period $\epsilon^3$ and lattice $L$.
+\end{proof}
+
+\begin{proposition}\label{rank}
+The operator
+\begin{equation}\label{B}
+                 B=d(hI-P)
+\end{equation}
+has rank one, satisfies $B^2=dsB$ and commutes with $\Za$.
+In its expansion in the $D_u$ basis the identity coefficient
+is $s$.
+\end{proposition}
+\begin{proof}
+Only the term indexed by zero contributes to $\tr P$, giving
+$\tr P=h^3$. The polynomial identity in Theorem~\ref{input}
+gives $B^2=dsB$, while $dh-h^3=h+h^{-1}=s$ gives
+$\tr B=ds$. Thus $B/(ds)$ is an idempotent of trace one.
+For commutation use \eqref{cyc}, $Q(Fu)=Q(u)$ and the
+covariance of $D_u$.
+\end{proof}
+
+\section{Three integer lifts from a shtuka}\label{cyclesection}
+We describe the choice of representatives used in the sign
+calculation. For this purpose use the labels $(a,b)=(i,-j)$
+in $X=(\Z/d\Z)^2$. Let $c=-a-b$ modulo $d$ and put
+$\rho(a,b)=(b,c)$. Thus $\rho$ is the action of $F$ in these
+labels and $\rho^3=1$. Write $[a]_d$ for the representative in
+$\{0,\ldots,d-1\}$.
+
+Take the curve $C=\PP^1_{\Fp}$ with affine coordinate $u$,
+the base $T=\operatorname{Spec}\F_{19^3}$ and
+$\varphi=1_C\times\operatorname{Frob}_{19,T}$.
+Choose $\lambda$ with $\lambda^{18}=7$ in $\overline{\F}_{19}$.
+As $7$ has order three modulo $19$, $\lambda^{19}=7\lambda$
+and $\lambda^{19^3}=\lambda$. Thus $\lambda$ has three distinct
+conjugates in the field of $T$.
+
+Use the iterated modification definition of a shtuka
+\cite[Definition~2.1]{Ulmer}. Start on $C\times T$ with the
+trivial bundle $\mathcal E$ in the basis $(e_x)_{x\in X}$.
+For each $x=(a,b)$ repeat $[a]_d$ times the pair of modifications
+on its summand
+\[
+          \OO\xrightarrow{\ U-\lambda V\ }\OO(1)
+                  \xleftarrow{\ V\ }\OO,\qquad u=U/V .
+\]
+On the other summands use the identity. Each arrow is an
+injection with a line as cokernel on the indicated section,
+respectively $\lambda$ and $\infty$. Identify the last bundle
+with $\varphi^*\mathcal E$ by $e_x\mapsto\varphi^*e_{\rho^2x}$.
+The rational composite is therefore
+\[
+  \Phi(e_x)=(u-\lambda)^{[a]_d}\,\varphi^*e_{\rho^2x}.
+\]
+
+\begin{lemma}\label{lifts}
+The composite $(\varphi^{2*}\Phi)(\varphi^*\Phi)\Phi$ is
+diagonal. The finite orders of its $x$-entry at the ordered
+points $\lambda,\lambda^{19^2},\lambda^{19}$ are
+$([a]_d,[b]_d,[c]_d)$. The pole order at infinity is zero at
+$x=0$, and otherwise is either $d$ or $2d$. Negation carries
+the labels of pole order $2d$ bijectively to the labels of
+pole order $d$ with three positive finite orders.
+\end{lemma}
+\begin{proof}
+The three successive first coordinates are $a,c,b$ and the
+three scalar factors are successively twisted by the nineteenth
+power on the coefficient field. The composite has entry
+\[
+ (u-\lambda)^{[a]_d}(u-\lambda^{19})^{[c]_d}
+                      (u-\lambda^{19^2})^{[b]_d}.
+\]
+The sum of these exponents is divisible by $d$ and less than
+$3d$. A sum $2d$ requires all three exponents to be positive.
+Negation then replaces each exponent $m$ by $d-m$, giving
+the assertion in both directions.
+\end{proof}
+
+In what follows $a,b,c$ denote the finite orders in
+Lemma~\ref{lifts}. The labels of pole order $d$ form the triangle
+\begin{equation}\label{T}
+ \T=\{(a,b,c)\in\Z^3:0\le a,b,c<d,\ a+b+c=d\}.
+\end{equation}
+Write $\T^\circ$ for its positive triples. The three vertices
+are excluded. In particular the boundary labels of $\T$ occur
+once each and need no additional reflected term. We use only
+the integer orders of the shtuka. Equivalently these can be
+read off from the three least residues. All values of $E$ and all
+operators on $\C^d$ retain their characteristic-zero meaning.
+
+\section{Signs and sizes of the coefficients}\label{signsec}
+For integers $a,b$ let
+\begin{equation}\label{W}
+ W(a,b)=\e(-ab/(2d))q^a p^{-b}.
+\end{equation}
+Thus $W(-a,-b)=W(a,b)^*$ and
+$W(a,b)=(-1)^{ab}D_{(a,-b)^t}$.
+When an argument is negative we keep that integer lift in
+\eqref{W}.
+
+\begin{proposition}\label{positive}
+There are positive real numbers $m_{abc}$ for $(a,b,c)\in\T$
+such that
+\begin{equation}\label{expand}
+ B=sI+\sum_{\T}m_{abc} W(a,b)
+         +\sum_{\T^\circ}m_{abc}^{-1} W(-a,-b).
+\end{equation}
+For every $(a,b,c)\in\T^\circ$ one has $m_{abc}\ge1$.
+\end{proposition}
+
+\subsection{The double sine}
+For $0<z<1+\epsilon$, use the Shintani double sine in the
+convention of \cite[\S2.3]{RW}. Put $D=1+\epsilon$ and
+\begin{align*}
+  \zeta_2(t,z)&=\sum_{m,n\ge0}(z+m\epsilon+n)^{-t}
+                         \quad(\Re t>2),\\
+  G(z)&=\left.\frac{\partial}{\partial t}\zeta_2(t,z)
+                                \right|_{t=0},\\
+  S(z)&=\exp(G(D-z)-G(z)).
+\end{align*}
+The derivative uses the meromorphic continuation. In particular
+$S(z)>0$ and $S(z)S(D-z)=1$.
+
+\begin{lemma}\label{concave}
+The function $\ell(z)=\log S(z)$ is concave on $(0,D/2]$,
+with $\ell(1)=\tfrac12\log\epsilon$ and $\ell(D/2)=0$.
+If $1\le z_j\le\epsilon$ for $j=0,1,2$ and
+$\sum z_j=\epsilon+2$, then $\prod S(z_j)\ge1$.
+\end{lemma}
+\begin{proof}
+Differentiating twice in $z$ before taking the derivative at
+$t=0$ gives
+\[
+ \ell''(z)=\sum_{m,n\ge0}
+ \left(\frac1{(D-z+m\epsilon+n)^2}
+                 -\frac1{(z+m\epsilon+n)^2}\right).
+\]
+Indeed the second derivative of the zeta difference has the
+factor $t(t+1)$ multiplying the corresponding series with
+exponent $t+2$. The paired terms are
+$O((1+m+n)^{-3-\Re t})$ locally uniformly near $t=0$ on compact
+$z$-intervals. This gives the displayed derivative by analytic
+continuation. Each summand is nonpositive on the left half.
+Cancelling the interior of the two lattices gives
+\[
+    \zeta_2(t,\epsilon)-\zeta_2(t,1)
+                 =(\epsilon^{-t}-1)\zeta_{\rm R}(t).
+\]
+Use $\zeta_{\rm R}(0)=-1/2$ for the endpoint value. Reflection
+gives the midpoint value, so $\ell\ge0$ on $[1,D/2]$.
+
+At most one argument, say $z_2$, exceeds $D/2$. If it does,
+put $w=D-z_2$. Then $1\le w<D/2$ and $z_0+z_1=1+w$.
+Since $z_0,z_1\in[1,w]$, concavity gives
+$\ell(z_0)+\ell(z_1)\ge\ell(1)+\ell(w)$.
+Adding $\ell(z_2)=-\ell(w)$ proves the assertion.
+\end{proof}
+
+\subsection{Computing the phase}
+Let $(a,b,c)\in\T$. Put $(x_0,x_1,x_2)=(a,b,c)/d$,
+read cyclically, and set
+\begin{equation}\label{args}
+    z_j=\epsilon x_j-x_{j+1},\qquad w_j=1+z_j .
+\end{equation}
+The three $w_j$ lie in $(0,D)$ even on the boundary.
+We will show
+\begin{equation}\label{phase}
+ E_{a,-b}=-(-1)^{a+b}
+       \e\left(-\frac{a^2+ab+b^2}{2d}\right)
+                   \prod_{j=0}^2 S(w_j).
+\end{equation}
+
+Here are the details of the cocycle computation. Write
+$\Phi_{\beta,m,n}$ for the modular quantum dilogarithm in
+\cite[(1)]{RW}, and $\phi(z)=\Phi_{S_0,0,0}(z;\epsilon)$ for
+$S_0=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+As $A$ is $S_0$ followed by translation by $d-1$ and fixes
+$\epsilon$, we have
+$\Phi_{A,m,n}(z;\epsilon)=\phi(z+m\epsilon-n)$
+by \cite[(9), Proposition~2]{RW}. With $k_j=1-dx_j$,
+\[
+   z_j/\epsilon=z_{j+1}+k_{j+1},\qquad
+   z_0/\epsilon^2=z_2-u-k_1\epsilon,\qquad
+   u=-k_2-(d-1)k_1 .
+\]
+In particular $(\epsilon^{-3}-1)z_0=u\epsilon+v$ for an
+integer $v=k_0-k_1-(d-1)u$. Thus $\e(z_0+u\epsilon)=\e(z_0/\epsilon^3)$. As $z_0\notin L$,
+the simultaneous index shift and cocycle identities \cite[(16)--(18)]{RW}
+yield
+\begin{align*}
+ \frac{E_{a,-b}}{\mu_\gamma}
+  &=\Phi_{\gamma,u,0}(z_0;\epsilon)
+    =\Phi_{\gamma,0,-u}(z_0;\epsilon)\\
+  &=\Phi_{A,k_1,-u}(z_0/\epsilon^2;\epsilon)
+    \Phi_{A,0,k_1}(z_0/\epsilon;\epsilon)
+    \Phi_{A,0,0}(z_0;\epsilon)\\
+  &=\phi(z_2)\phi(z_1)\phi(z_0).
+\end{align*}
+No factor has a zero or pole since $-1<z_j<\epsilon$.
+The eta multiplier of $A$ is $\e((d-4)/24)$, by the
+translation and inversion formulas for the Dedekind eta
+function. Its cube gives $\mu_\gamma=\e(3(d-4)/24)$.
+Indeed the square roots in the three automorphy factors can
+be compared by approaching the fixed point $\epsilon$ from
+the upper half-plane, where their limits are positive.
+
+The double sine formula in the proof of \cite[Proposition~5]{RW}
+gives
+\[
+ \phi(z_j)=S(w_j)\,
+ \e\left(-\frac{w_j^2-Dw_j+(1+3\epsilon+\epsilon^2)/6}
+                        {4\epsilon}\right).
+\]
+Since $\sum x_j=1$ and
+$2\sum x_jx_{j+1}=1-\sum x_j^2$, expansion gives
+\[
+ \sum_{j=0}^2\frac{w_j^2-Dw_j+(1+3\epsilon+\epsilon^2)/6}
+                         {\epsilon}
+ = d\sum_j x_j^2-(d-2)+\frac{d-4}{2}.
+\]
+The last term cancels against the eta multiplier. Substitution
+of $c=d-a-b$ gives \eqref{phase}.
+
+\begin{proof}[Proof of Proposition~\ref{positive}]
+Put $m_{abc}=\prod_j S(w_j)$. The coefficient of $W(a,b)$
+in $B$ for this lift is
+\[
+      -E_{a,-b}(-1)^{a+b}
+                      \e\left(\frac{a^2+ab+b^2}{2d}\right),
+\]
+which is $m_{abc}$ by \eqref{phase}. For an interior triple
+the coefficient at $W(-a,-b)$ is its reciprocal by
+\eqref{reflect}. Lemma~\ref{lifts} accounts for every label.
+
+In the interior each $d x_j$ lies between $1$ and $d-2$.
+The inequality $\epsilon>d-2$ then gives
+$1\le w_j\le\epsilon$. For the upper bound, use
+$1+((d-2)\epsilon-1)/d\le\epsilon$.
+Moreover $\sum w_j=\epsilon+2$.
+Lemma~\ref{concave} gives $m_{abc}\ge1$.
+\end{proof}
+
+\section{A fixed vector and its matrix elements}\label{gausssec}
+Set $\theta=(-1+i\sqrt3)/2$, $r=d/6$ and
+\begin{equation}\label{theta}
+ f(t)=\e\left(\frac{\theta(t-r)^2}{2d}+\frac{rt}{d}\right),
+ \qquad
+ v_x=\sum_{n\equiv x\bmod d} f(n).
+\end{equation}
+In this section $v$ is a test vector. We shall extract the
+fiducial line by applying $B$.
+
+\begin{lemma}\label{fixed}
+We have $\Za v=v$.
+\end{lemma}
+\begin{proof}
+Write $A_0=1+\theta=\e(1/6)$. On opening the sum
+\eqref{theta} in \eqref{Z}, the phase in the summand,
+apart from the prefactor $\e((d-1)/24)$, is
+\[
+   \frac{A_0(n-r)^2}{2d}+
+   \left(\frac{x+2r}{d}+\frac12\right)(n-r)
+       +\frac{xr}{d}+\frac{3r^2}{2d}+\frac r2 .
+\]
+Here the quadratic chirp uses $\e(n^2/2)=\e(n/2)$ at integers.
+Apply Poisson summation in $n$ with Fourier kernel $\e(-mt)$.
+The Gaussian integral gives the factor
+$\sqrt d\,(-i A_0)^{-1/2}=\sqrt d\,\e(1/24)$, using the
+square root with positive real part. The remaining phase
+at frequency $m$ is
+\[
+  -\frac{(x+2r+d/2-md)^2}{2d A_0}
+       +\frac{xr}{d}+\frac{3r^2}{2d}+\frac r2-mr .
+\]
+Put $y=x+(1-m)d$. Since $3r=d/2$ and $-A_0^{-1}=\theta$,
+this equals
+$\theta(y-r)^2/(2d)+ry/d-d/24$.
+The constant cancels the two prefactors and the integers $y$
+run through the residue class of $x$.
+\end{proof}
+
+For integers $a,b$ write
+\[
+ T(a,b)=v^* W(a,b) Rv,\qquad
+ \kappa=\frac{\pi}{\sqrt3},
+\]
+and define
+\[
+ G(A,B,C)=
+ \exp\left(-\frac{\kappa}{2d}
+          \left\|(A,B,C)-\tfrac d3(1,1,1)\right\|^2\right).
+\]
+The norm is Euclidean.
+We use $G$ only on the plane $A+B+C=d$.
+
+\begin{lemma}\label{poisson}
+For $C_d=\sqrt{d/\sqrt3}$ one has
+\begin{equation}\label{lattice}
+ \frac{T(a,b)}{C_d}
+   =\sum_{k,l\in\Z}(-1)^{al+k(b+ld)}
+       G(a+kd,b+ld,d-a-b-(k+l)d).
+\end{equation}
+In particular $T(a,b)$ is real.
+\end{lemma}
+\begin{proof}
+The two integer indices in the expansion of
+$v^* W(a,b)Rv$ satisfy $n+m=b+ld=:B'$. Write
+$n=B'/2+t$, $m=B'/2-t$. Using the complex conjugate
+of $f(n)$ and $f(m)$ itself, the contribution at $l$ becomes
+\[
+ (-1)^{al} \exp\left(-\frac{\pi\sqrt3}{d}(B'/2-r)^2\right)
+  \sum_{t\in\Z-B'/2}
+       \exp\left(-\frac{\pi\sqrt3}{d}t^2\right)
+       \e\left(\frac{a+(B'-d)/2}{d}\,t\right).
+\]
+Poisson summation on this translate supplies $(-1)^{kB'}$
+and the factor $C_d$. After reversing the frequency index,
+put $A'=a+kd$. The sum of the two quadratic terms in the
+exponent, in units of $-\kappa/d$, is
+\[
+  3(B'/2-r)^2+(A'+(B'-d)/2)^2
+   =\frac{(A'-d/3)^2+(B'-d/3)^2+(d-A'-B'-d/3)^2}{2}.
+\]
+This is \eqref{lattice}. The Gaussian decay makes every
+rearrangement absolutely convergent.
+\end{proof}
+
+\section{Uniform bounds for the Gaussian sums}\label{bounds}
+For a triple $u=(a,b,c)$ with sum $d$, put $G_u=G(a,b,c)$.
+Our estimates will use only $e^{-\kappa}<1/5$. Indeed
+$\pi/\sqrt3>5/3$ and the first five terms of the exponential
+series at $5/3$ sum to more than $5$.
+
+\begin{proposition}\label{tails}
+For $u\in\T$ or $u=(0,0,d)$ we have $T(a,b)>0$. For
+$u\in\T^\circ$ the stronger bounds
+\begin{equation}\label{pair}
+  T(a,b)>\frac9{10} C_d G_u,\qquad
+        |T(-a,-b)|<\frac23 C_d G_u
+\end{equation}
+hold.
+\end{proposition}
+\begin{proof}
+First take the direct sum \eqref{lattice} at $(a,b)$.
+Its term at $k=l=0$ is $G_u$ after division by $C_d$.
+A shift $h=(k,l,-k-l)$ has ratio of absolute weights
+\begin{equation}\label{direct}
+  \frac{G_{u+dh}}{G_u}
+        =\exp\left(-\kappa\left(\frac{d}{2}\|h\|^2+u\cdot h\right)\right).
+\end{equation}
+Write $m=\max_i|h_i|$. There are $6m$ points on the shell
+$m\ge1$. Indeed the plane $\sum h_i=0$ cuts the cube of
+radius $m$ in a hexagon with $m+1$ lattice points on each
+side, counting the endpoints twice. One coordinate has absolute
+value $m$ and the remaining two sum to its negative.
+As $t^2\ge |t|$ for integers,
+\[
+            \|h\|^2\ge m^2+m .
+\]
+
+For $m\ge2$, the exponent in parentheses in \eqref{direct}
+is at least $d(3m/2-m)\ge 2m$, since $u\cdot h\ge-dm$.
+At $m=1$ the costs are $d\pm(u_i-u_j)$ for the three
+unordered pairs. In each pair the larger cost is at least $d$
+and the smaller is at least $1$ for $u\in\T$. At the vertex
+$(0,0,d)$ there are two additional terms of cost zero, with
+$(k,l)=(1,0),(0,1)$. Both signs are positive in \eqref{lattice}.
+Discarding these two positive contributions when present,
+we bound the absolute sum of all other terms apart from the
+central term, relative to $G_u$, by
+\[
+  \frac35+\frac{3}{5^4}+6\sum_{m\ge2}\frac{m}{25^m}
+    =\frac35+\frac3{625}+\frac{6\cdot49}{25\cdot24^2}
+    <\frac23.
+\]
+This gives positivity also on the boundary and at the vertex.
+
+For $u\in\T^\circ$, subtract $(1,1,1)$ from $u$ when
+forming $u\cdot h$. The remaining coordinates are nonnegative
+and sum to $d-3$, so $u\cdot h\ge-(d-3)m$.
+Using $\|h\|^2\ge 2m$, every cost is at least $3m$.
+The error relative to $G_u$ is now at most
+\[
+             6\sum_{m\ge1}\frac m{125^m}
+               =\frac{6\cdot125}{124^2}<\frac1{10}.
+\]
+
+For the reflected sum all lifts have the form $-u+dh$ with
+$h\in\Z^3$ and $\sum h_i=2$. Their ratios to $G_u$ are
+\begin{equation}\label{opposite}
+ \frac{G_{-u+dh}}{G_u}=
+      \exp\left(-\kappa\left(\frac d2\|h\|^2-u\cdot h\right)\right).
+\end{equation}
+Here take $m=\max_i h_i$, without absolute values.
+For $m=1$ the three choices are permutations of $(0,1,1)$,
+of costs $a,b,c$, each at least one.
+For $m\ge2$ there are at most $3(3m-1)$ choices. After choosing
+one position of the maximum, the next coordinate lies between
+$2-2m$ and $m$ and determines the last. We have
+$\|h\|^2\ge m^2\ge 2m$ and
+\[
+               u\cdot h\le 2+(d-3)m .
+\]
+The cost is at least $3m-2$. Thus the absolute sum relative to
+$G_u$ is at most
+\[
+   \frac35+9\sum_{m\ge2}\frac m{5^{3m-2}}
+     =\frac35+\frac{9\cdot25\cdot249}{125\cdot124^2}
+     <\frac23 .
+\]
+This proves \eqref{pair}.
+\end{proof}
+
+\section{The eigenvalue on the auxiliary line}\label{linesection}
+\begin{theorem}\label{detect}
+For every $d\ge4$ the operator in \eqref{B} satisfies
+\[
+                       v^*BRv>0,\qquad \Za B=B.
+\]
+\end{theorem}
+\begin{proof}
+By \eqref{expand} the contribution of the identity is
+$s T(0,0)>0$, and all boundary contributions are positive by
+Proposition~\ref{tails}. For each interior triple put $m=m_{abc}$.
+Its contribution together with the reflected one exceeds
+\[
+ C_d G_{(a,b,c)}
+   \left(\frac9{10}m-\frac2{3m}\right)
+ \ \ge\ \frac7{30} C_d G_{(a,b,c)}>0 ,
+\]
+using $m\ge1$ from Proposition~\ref{positive}.
+This proves the first assertion. In particular $BRv$ spans
+the image of $B$ by Proposition~\ref{rank}. Since both $B$
+and $R$ commute with $\Za$, Lemma~\ref{fixed} gives
+$\Za BRv=BRv$. This proves the operator identity.
+\end{proof}
+
+\begin{remark}
+The equality $\Za B=B$ involves only algebraic numbers.
+The analytic test vector has served its purpose. In particular
+we will never apply a field automorphism to the Gaussian series.
+\end{remark}
+
+\section{Galois transport and the two eigenspaces}\label{transfer}
+\subsection{Obtaining a Hermitian projector}
+Choose an automorphism $\sigma$ of $\overline{\QQ}$ nontrivial on
+$K$. We will specify its action on $\omega$ below. Write
+$\sigma(\e(1/(2d)))=\e(k/(2d))$ with $k$ a unit modulo $2d$,
+and set $L_k=\operatorname{diag}(k,1)$. An automorphism acting
+on a matrix acts entrywise. Then
+\begin{equation}\label{GaloisD}
+           \sigma(D_u)=D_{L_k u}
+\end{equation}
+because $k$ is odd. Put
+\[
+       \Pi=\sigma(B/(ds)),\qquad Z'=\sigma(\Za).
+\]
+The two algebraic identities of
+Proposition~\ref{rank} and Theorem~\ref{detect} give
+\begin{equation}\label{Pip}
+         \Pi^2=\Pi,\qquad\tr\Pi=1,\qquad Z'\Pi=\Pi .
+\end{equation}
+For nonzero classes the coefficients of $B$ in the displacement
+expansion are $\beta_u=-E_u\tau^{Q(u)}$. In integer lifts
+$\beta_u\beta_{-u}=1$ by \eqref{reflect}. By \eqref{unitary},
+$|\sigma(\beta_u)|=1$. Thus
+$\sigma(\beta_{-u})=\overline{\sigma(\beta_u)}$.
+Each product $\beta_u D_u$ is periodic modulo $d$, so this
+calculation also pairs the adjoint terms correctly at classes
+of order two. The identity term of $\Pi$ is $I/d$, and
+$\sigma(s)=\pm\sqrt{d+1}$ is real. We have proved
+\begin{equation}\label{true}
+ \Pi^*=\Pi,\qquad
+ \left|\tr(D_u^*\Pi)\right|^2=\frac1{d+1}
+                       \quad (u\not\equiv0\bmod d).
+\end{equation}
+The second assertion uses orthogonality and the fact that
+$L_k$ permutes the labels. In particular \eqref{Pip}--\eqref{true}
+give a Hermitian rank-one fiducial projector.
+
+\subsection{Correcting the Weyl labels}
+Applying $\sigma$ to the covariance of $\Za$ gives
+\[
+      Z'D_v(Z')^{-1}=D_{L_k F L_k^{-1}v}
+\]
+where subscripts may be taken modulo $2d$. We want a change of
+basis preserving the Weyl group and correcting this action.
+
+\begin{lemma}\label{norm}
+Let $k$ be a unit modulo $2d$. If $3\mid d$, assume also
+$k\equiv1\pmod3$. There is a matrix $C$ modulo $2d$ with
+$CF=FC$ and $\det C=k$.
+\end{lemma}
+\begin{proof}
+Take $C=xI+yF$, of determinant $x^2-xy+y^2$.
+Work first modulo a prime $p$ dividing $2d$. For $p\ne3$
+the polynomial $X^2+X+1$ is separable. In the resulting
+quadratic algebra the determinant is the norm of $x+yX$.
+This is onto on units, by multiplication in the split case
+and cyclicity of the multiplicative group in the field case.
+The gradient $(2x-y,2y-x)$ cannot vanish at a solution because
+the determinant of the gradient matrix is $3$ and $k$ is a
+unit. At $3$ take $(1,0)$, also a nonsingular solution. To
+lift from $p^j$ to $p^{j+1}$, add a multiple of $p^j$ to a
+coordinate with nonzero partial derivative modulo $p$. This
+allows any required next digit. Combine the solutions by the
+Chinese remainder theorem.
+\end{proof}
+
+\begin{lemma}\label{cliff}
+For $H\in\SL_2(\Z/2d\Z)$ there is a unitary $V$ satisfying
+$V D_u V^{-1}=D_{Hu}$ for all $u$.
+\end{lemma}
+\begin{proof}
+The rule on a displacement basis extends linearly, with
+consistent signs for every integer lift. Indeed,
+$D_{u+dw}=\tau^{-[u,dw]}D_u$ by \eqref{heis}, and $H$
+preserves the bracket modulo $2d$. For the same reason the
+rule respects multiplication and adjoints. It permutes a
+basis up to phases and fixes $I$. It is therefore a
+$*$-automorphism of the full matrix algebra.
+For completeness let $e_{ij}'$ be the images of the matrix
+units. Choose a unit vector $w$ in the image of $e_{11}'$
+using indices $1,\ldots,d$. The vectors $e_{i1}'w$ form
+an orthonormal basis by the matrix unit relations, and the
+unitary with these columns implements the rule.
+\end{proof}
+
+\subsection{Completion}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose $d\ge4$. Since $K$ is real quadratic, it is linearly
+disjoint from $\QQ(\omega)$ over $\QQ$. We may extend the
+nonidentity automorphism of $K$ together with either automorphism
+of $\QQ(\omega)$ to $\overline{\QQ}$.
+
+First choose $\sigma$ fixing $\omega$. If $3\mid d$, this
+forces $k\equiv1\pmod3$. Choose $C$ by Lemma~\ref{norm},
+put $H=C L_k^{-1}$ modulo $2d$, and choose $V$ by
+Lemma~\ref{cliff}. Then
+\[
+    H L_k F L_k^{-1} H^{-1}=F .
+\]
+Consequently $VZ'V^{-1}$ and $\Za$ have the same conjugation
+action on every displacement. Since the displacements span the
+matrix algebra, the two operators differ by a scalar. Taking
+traces gives the exact scalar
+\begin{equation}\label{scalar}
+    VZ'V^{-1}=\frac{\sigma(\tr\Za)}{\tr\Za}\,\Za .
+\end{equation}
+The trace in \eqref{traceZ} is nonzero and is fixed by
+$\sigma$. Thus $\Za(V\Pi V^{-1})=V\Pi V^{-1}$.
+There is an explicit choice of vector. Take the first index $j$
+for which $\Pi_{jj}>0$, which exists since $\Pi$ is a Hermitian
+projection of trace one. Set
+\[
+           f=\frac{V\Pi e_j}{\sqrt{\Pi_{jj}}}.
+\]
+Indeed $\|\Pi e_j\|^2=\Pi_{jj}$, hence $ff^*=V\Pi V^{-1}$ by
+rank one. By \eqref{true} and Lemma~\ref{cliff} this gives
+\eqref{fid} for every nonzero label simultaneously.
+
+If $d\equiv2\pmod3$, choose instead $\sigma(\omega)=\omega^2$,
+still nontrivial on $K$. Lemma~\ref{norm} has no condition
+at $3$ in this case, so the same construction works.
+The scalar in \eqref{scalar} is now
+\[
+                 \frac{1+\omega^2}{1+\omega}=\omega^2 .
+\]
+Using the same column formula for this new $\Pi$ and $V$ gives
+a fiducial $g$. By \eqref{Pip} it satisfies $\omega^2\Za g=g$,
+hence $\Za g=\omega g$.
+
+For $d=2$, $\Za$ has eigenvalues $1,\omega$. For a unit
+eigenvector the three nonidentity displacement expectations
+have the same absolute value because $F$ cycles the three
+nonzero labels. By orthogonality the sum of their squares
+in absolute value is $2-1=1$, as required. For $d=3$ take
+$f=(0,1,-1)^t/\sqrt2$. Substitution gives $\Za f=f$.
+For a nonzero shift the supports meet in one place and the
+overlap has modulus $1/2$. For a nonidentity pure modulation
+it is $(\omega+\omega^2)/2=-1/2$. This completes both
+assertions.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AFK}
+M. Appleby, S.~T. Flammia and G.~S. Kopp,
+\emph{A constructive approach to Zauner's conjecture via the
+Stark conjectures}, \arX{2501.03970}. See Theorems~1.46,
+7.19--7.21.
+
+\bibitem{AFK2}
+M. Appleby, S.~T. Flammia and G.~S. Kopp,
+\emph{The twisted convolution identity and ghost $r$-SICs from
+finite quantum dilogarithms}, \arX{2609.39192}.
+
+\bibitem{Ozols}
+M. Ozols,
+\href{https://github.com/marozols/SIC-existence}{\emph{Formal
+Lean proof of SIC existence in every dimension}},
+\texttt{marozols/SIC-existence}, \texttt{MainResults.lean}.
+
+\bibitem{RW}
+D. Radchenko and C. Wheeler,
+\emph{Real quadratic fields and finite quantum dilogarithms I},
+\arX{2609.21892v2}. See \S\S2.2--2.3, 4.3--4.4,
+Theorems~1, 2 and~7.
+
+\bibitem{Recip}
+\emph{Stark units for real quadratic fields and reciprocity laws},
+manuscript dated October 4, 2026,
+\url{https://www.danrad.net/papers/stark-reciprocity.pdf}.
+See Definition~1 and Proposition~7.
+
+\bibitem{SG}
+A.~J. Scott and M. Grassl,
+\emph{SIC-POVMs: A new computer study},
+\arX{0910.5784v2}, pp.~10 and~17.
+
+\bibitem{Ulmer}
+D. Ulmer,
+\href{https://math.berkeley.edu/~fengt/3ModuliStukasI.pdf}{\emph{Moduli of shtukas I}},
+lecture notes, \S\S1--2.
+
+\bibitem{Zauner}
+G. Zauner,
+\href{https://www.gerhardzauner.at/documents/gz-quantumdesigns.pdf}{\emph{Quantum designs.
+Foundations of a non-commutative design theory}},
+English translation of the 1999 doctoral thesis,
+University of Vienna, \S3.4, especially (3.9)--(3.11) and p.~65.
+\end{thebibliography}
+\end{document}
+
